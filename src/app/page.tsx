@@ -110,7 +110,7 @@ export default function LandingPage() {
       <Navbar />
       <main className="flex-1">
         <section className="relative w-full overflow-hidden pt-24 md:pt-32 lg:pt-40">
-           <div className="container mx-auto grid gap-10 px-4 md:grid-cols-2 md:gap-16">
+           <div className="container mx-auto grid animate-fade-in-up gap-10 px-4 md:grid-cols-2 md:gap-16">
             <div className="z-10 flex flex-col items-start justify-center space-y-4">
               <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none bg-clip-text text-transparent bg-gradient-to-b from-foreground to-foreground/70">
                 Visualize Your OWASP Project Milestones
