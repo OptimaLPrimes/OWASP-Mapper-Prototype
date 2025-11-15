@@ -12,7 +12,6 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 
 import { Logo } from '@/components/logo';
-import Image from 'next/image';
 
 function Navbar() {
   return (
@@ -82,15 +81,7 @@ export default function LandingPage() {
                 </Button>
               </div>
             </div>
-            <div className="relative flex items-center justify-center">
-               <Image
-                src="https://picsum.photos/seed/1/600/400"
-                width="600"
-                height="400"
-                alt="Hero Visual"
-                data-ai-hint="project management charts"
-                className="mx-auto aspect-[3/2] overflow-hidden rounded-xl object-cover shadow-2xl"
-              />
+            <div className="relative flex h-[400px] items-center justify-center">
               <FloatingIcon icon={BarChart3} className="top-0 left-10 animate-[bounce_3s_ease-in-out_infinite]" />
               <FloatingIcon icon={CalendarCheck} className="bottom-10 right-0 animate-[bounce_3.5s_ease-in-out_infinite]" />
               <FloatingIcon icon={ShieldCheck} className="top-1/4 -right-8 animate-[bounce_4s_ease-in-out_infinite]" />
