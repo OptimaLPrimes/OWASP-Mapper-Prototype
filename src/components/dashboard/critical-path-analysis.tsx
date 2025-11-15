@@ -34,7 +34,7 @@ export default function CriticalPathAnalysis() {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <div className="rounded-lg border bg-card-foreground/5 p-4">
         <h4 className="font-semibold">Current Critical Path</h4>
         <p className="text-sm text-muted-foreground">{criticalPath}</p>
@@ -42,13 +42,13 @@ export default function CriticalPathAnalysis() {
         <p className="text-sm text-muted-foreground">{delayedIssues}</p>
       </div>
 
-      <Button onClick={handleAnalysis} disabled={loading}>
+      <Button onClick={handleAnalysis} disabled={loading} size="lg">
         <Wand2 className="mr-2 h-4 w-4" />
         {loading ? 'Analyzing...' : 'Generate Action Items'}
       </Button>
 
       {loading && (
-        <div className="space-y-2 rounded-lg border p-4">
+        <div className="space-y-2 rounded-lg border p-4 animate-fade-in-up">
            <Skeleton className="h-4 w-1/4" />
            <Skeleton className="h-4 w-full" />
            <Skeleton className="h-4 w-3/4" />
@@ -58,7 +58,7 @@ export default function CriticalPathAnalysis() {
       )}
 
       {actionItems && (
-        <Alert>
+        <Alert className="animate-fade-in-up">
           <BrainCircuit className="h-4 w-4" />
           <AlertTitle>AI-Generated Action Items</AlertTitle>
           <AlertDescription>

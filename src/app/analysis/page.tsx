@@ -52,12 +52,20 @@ export default function AnalysisPage() {
       <Navbar />
       <main className="flex-1 p-4 md:p-6 lg:p-8">
         <div className="container mx-auto">
-          <Card>
+          <div className="animate-fade-in-up">
+            <h1 className="text-3xl font-bold tracking-tight">
+              Critical Path AI Analysis
+            </h1>
+            <p className="mb-6 text-muted-foreground">
+              Let our AI identify critical tasks that need your immediate
+              attention.
+            </p>
+          </div>
+          <Card className="animate-fade-in-up" style={{ animationDelay: '150ms' }}>
             <CardHeader>
-              <CardTitle>Critical Path AI Analysis</CardTitle>
+              <CardTitle>Project Data Context</CardTitle>
               <CardDescription>
-                Let our AI identify critical tasks that need your immediate
-                attention.
+                The AI will use the following data to generate action items.
               </CardDescription>
             </CardHeader>
             <CardContent>
