@@ -1,6 +1,11 @@
 'use client';
 import {
-  ArrowRight
+  ArrowRight,
+  BarChart3,
+  CalendarCheck,
+  CheckCircle2,
+  FileText,
+  ShieldCheck,
 } from 'lucide-react';
 
 import Link from 'next/link';
@@ -44,12 +49,20 @@ function Navbar() {
   );
 }
 
+function FloatingIcon({ icon: Icon, className }: {icon: React.ElementType, className?: string}) {
+  return (
+    <div className={`absolute rounded-full bg-card p-3 shadow-lg ${className}`}>
+      <Icon className="h-6 w-6 text-primary" />
+    </div>
+  )
+}
+
 export default function LandingPage() {
   return (
     <div className="flex min-h-screen w-full flex-col">
       <Navbar />
       <main className="flex-1">
-        <section className="w-full pt-24 md:pt-32 lg:pt-40">
+        <section className="relative w-full overflow-hidden pt-24 md:pt-32 lg:pt-40">
            <div className="container mx-auto grid gap-10 px-4 md:grid-cols-2 md:gap-16">
             <div className="flex flex-col items-start justify-center space-y-4">
               <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
@@ -69,14 +82,21 @@ export default function LandingPage() {
                 </Button>
               </div>
             </div>
-            <Image
-              src="https://picsum.photos/seed/1/600/400"
-              width="600"
-              height="400"
-              alt="Hero Visual"
-              data-ai-hint="project management charts"
-              className="mx-auto aspect-[3/2] overflow-hidden rounded-xl object-cover"
-            />
+            <div className="relative flex items-center justify-center">
+               <Image
+                src="https://picsum.photos/seed/1/600/400"
+                width="600"
+                height="400"
+                alt="Hero Visual"
+                data-ai-hint="project management charts"
+                className="mx-auto aspect-[3/2] overflow-hidden rounded-xl object-cover shadow-2xl"
+              />
+              <FloatingIcon icon={BarChart3} className="top-0 left-10 animate-[bounce_3s_ease-in-out_infinite]" />
+              <FloatingIcon icon={CalendarCheck} className="bottom-10 right-0 animate-[bounce_3.5s_ease-in-out_infinite]" />
+              <FloatingIcon icon={ShieldCheck} className="top-1/4 -right-8 animate-[bounce_4s_ease-in-out_infinite]" />
+              <FloatingIcon icon={FileText} className="bottom-1/3 -left-12 animate-[bounce_3.2s_ease-in-out_infinite]" />
+               <FloatingIcon icon={CheckCircle2} className="-top-8 right-1/3 animate-[bounce_3.8s_ease-in-out_infinite]" />
+            </div>
           </div>
         </section>
 
