@@ -46,10 +46,6 @@ function Navbar() {
           Analysis
         </Link>
       </nav>
-      <div className="flex items-center gap-2">
-        <Button variant="outline">Log In</Button>
-        <Button>Sign Up</Button>
-      </div>
     </header>
   );
 }
@@ -118,7 +114,7 @@ export default function LandingPage() {
                <div className="flex flex-col gap-2 min-[400px]:flex-row">
                 <Button asChild size="lg">
                   <Link href="/gantt">
-                    Get Started Free <ArrowRight className="ml-2" />
+                    Get Started <ArrowRight className="ml-2" />
                   </Link>
                 </Button>
                 <Button variant="outline" size="lg">
@@ -143,7 +139,7 @@ export default function LandingPage() {
             <div className="mx-auto w-full max-w-sm space-y-2">
                 <Button asChild size="lg" className="w-full">
                   <Link href="/gantt">
-                    Sign Up for Free
+                    Get Started
                   </Link>
                 </Button>
             </div>

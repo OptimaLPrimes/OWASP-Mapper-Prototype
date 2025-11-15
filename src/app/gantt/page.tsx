@@ -10,7 +10,6 @@ import {
 import GanttChart from '@/components/dashboard/gantt-chart';
 import { Logo } from '@/components/logo';
 import { mockDependencies, mockProjects, mockMilestones } from '@/lib/data';
-import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import RiskAlerts from '@/components/dashboard/risk-alerts';
 import DependencyImpact from '@/components/dashboard/dependency-impact';
@@ -49,10 +48,6 @@ function Navbar() {
           Analysis
         </Link>
       </nav>
-      <div className="flex items-center gap-2">
-        <Button variant="outline">Log In</Button>
-        <Button>Sign Up</Button>
-      </div>
     </header>
   );
 }

@@ -10,7 +10,6 @@ import {
 import BurndownChart from '@/components/dashboard/burndown-chart';
 import { Logo } from '@/components/logo';
 import { mockBurndownData } from '@/lib/data';
-import { Button } from '@/components/ui/button';
 import VelocityTracker from '@/components/dashboard/velocity-tracker';
 
 function Navbar() {
@@ -40,10 +39,6 @@ function Navbar() {
           Analysis
         </Link>
       </nav>
-      <div className="flex items-center gap-2">
-        <Button variant="outline">Log In</Button>
-        <Button>Sign Up</Button>
-      </div>
     </header>
   );
 }

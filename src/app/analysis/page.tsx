@@ -9,7 +9,6 @@ import {
 } from '@/components/ui/card';
 import CriticalPathAnalysis from '@/components/dashboard/critical-path-analysis';
 import { Logo } from '@/components/logo';
-import { Button } from '@/components/ui/button';
 
 function Navbar() {
   return (
@@ -38,10 +37,6 @@ function Navbar() {
           Analysis
         </Link>
       </nav>
-      <div className="flex items-center gap-2">
-        <Button variant="outline">Log In</Button>
-        <Button>Sign Up</Button>
-      </div>
     </header>
   );
 }
