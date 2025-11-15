@@ -1,28 +1,13 @@
 'use client';
 import {
-  BarChart3,
-  BrainCircuit,
-  LayoutDashboard,
-  Network,
-  Siren,
   ArrowRight
 } from 'lucide-react';
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
 
-import BurndownChart from '@/components/dashboard/burndown-chart';
-import CriticalPathAnalysis from '@/components/dashboard/critical-path-analysis';
-import GanttChart from '@/components/dashboard/gantt-chart';
 import { Logo } from '@/components/logo';
-import { mockBurndownData, mockMilestones, mockProjects } from '@/lib/data';
+import Image from 'next/image';
 
 function Navbar() {
   return (
@@ -33,22 +18,22 @@ function Navbar() {
       </Link>
       <nav className="hidden items-center gap-6 md:flex">
         <Link
-          href="#features"
+          href="/gantt"
           className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
         >
-          Features
+          Gantt
         </Link>
         <Link
-          href="#pricing"
+          href="/burndown"
           className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
         >
-          Pricing
+          Burndown
         </Link>
         <Link
-          href="#contact"
+          href="/analysis"
           className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
         >
-          Contact
+          Analysis
         </Link>
       </nav>
       <div className="flex items-center gap-2">
@@ -64,84 +49,34 @@ export default function LandingPage() {
     <div className="flex min-h-screen w-full flex-col">
       <Navbar />
       <main className="flex-1">
-        <section className="flex flex-col items-center justify-center space-y-6 pt-32 pb-16 text-center">
-          <div className="space-y-2">
-            <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
-              Visualize Your OWASP Project Milestones
-            </h1>
-            <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl">
-              Gain clarity and control over your project timelines. Track
-              progress, identify risks, and manage dependencies with our
-              powerful visualization tools.
-            </p>
-          </div>
-          <div className="space-x-4">
-            <Button asChild size="lg">
-              <Link href="/dashboard">
-                Get Started Free <ArrowRight className="ml-2" />
-              </Link>
-            </Button>
-            <Button variant="outline" size="lg">
-              Learn More
-            </Button>
-          </div>
-        </section>
-
-        <section id="features" className="w-full bg-muted py-12 md:py-24 lg:py-32">
-          <div className="container mx-auto grid max-w-5xl items-center justify-center gap-8 px-4 md:px-6">
-            <div className="space-y-4 text-center">
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-                Powerful Features for Project Success
-              </h2>
-              <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl/relaxed">
-                From Gantt charts to AI-powered analysis, we provide the tools you need to keep your projects on track.
+        <section className="w-full pt-24 md:pt-32 lg:pt-40">
+           <div className="container mx-auto grid gap-10 px-4 md:grid-cols-2 md:gap-16">
+            <div className="flex flex-col items-start justify-center space-y-4">
+              <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
+                Visualize Your OWASP Project Milestones
+              </h1>
+              <p className="max-w-[600px] text-muted-foreground md:text-xl">
+                Gain clarity and control over your project timelines. Track progress, identify risks, and manage dependencies with our powerful visualization tools.
               </p>
+               <div className="flex flex-col gap-2 min-[400px]:flex-row">
+                <Button asChild size="lg">
+                  <Link href="/gantt">
+                    Get Started Free <ArrowRight className="ml-2" />
+                  </Link>
+                </Button>
+                <Button variant="outline" size="lg">
+                  Learn More
+                </Button>
+              </div>
             </div>
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-               <Card className="col-span-1 lg:col-span-2">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <LayoutDashboard /> Milestone Timelines
-                  </CardTitle>
-                  <CardDescription>
-                    Interactive Gantt chart showing milestone timelines across all
-                    projects.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <GanttChart
-                    milestones={mockMilestones}
-                    projects={mockProjects}
-                  />
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader>
-                   <CardTitle className="flex items-center gap-2">
-                    <BarChart3 /> Burndown Chart
-                  </CardTitle>
-                  <CardDescription>
-                    Track progress and predict completion dates with velocity tracking.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <BurndownChart data={mockBurndownData} />
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <BrainCircuit /> Critical Path AI Analysis
-                  </CardTitle>
-                  <CardDescription>
-                    Let our AI identify critical tasks that need your immediate attention.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <CriticalPathAnalysis />
-                </CardContent>
-              </Card>
-            </div>
+            <Image
+              src="https://picsum.photos/seed/1/600/400"
+              width="600"
+              height="400"
+              alt="Hero Visual"
+              data-ai-hint="project management charts"
+              className="mx-auto aspect-[3/2] overflow-hidden rounded-xl object-cover"
+            />
           </div>
         </section>
 
@@ -157,7 +92,7 @@ export default function LandingPage() {
             </div>
             <div className="mx-auto w-full max-w-sm space-y-2">
                 <Button asChild size="lg" className="w-full">
-                  <Link href="/dashboard">
+                  <Link href="/gantt">
                     Sign Up for Free
                   </Link>
                 </Button>
