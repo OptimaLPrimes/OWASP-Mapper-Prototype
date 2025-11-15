@@ -3,14 +3,13 @@ import {
   BarChart3,
   BrainCircuit,
   LayoutDashboard,
-  Menu,
   Network,
-  Settings,
   Siren,
-  User,
+  ArrowRight
 } from 'lucide-react';
 
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -18,151 +17,91 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarHeader,
-  SidebarInset,
-  SidebarMenu,
-  SidebarMenuItem,
-  SidebarMenuButton,
-  SidebarProvider,
-  SidebarTrigger,
-  useSidebar,
-} from '@/components/ui/sidebar';
-
-import { PlaceHolderImages } from '@/lib/placeholder-images';
-import {
-  mockBurndownData,
-  mockDependencies,
-  mockMilestones,
-  mockProjects,
-} from '@/lib/data';
 
 import BurndownChart from '@/components/dashboard/burndown-chart';
 import CriticalPathAnalysis from '@/components/dashboard/critical-path-analysis';
-import DependencyImpact from '@/components/dashboard/dependency-impact';
 import GanttChart from '@/components/dashboard/gantt-chart';
-import RiskAlerts from '@/components/dashboard/risk-alerts';
 import { Logo } from '@/components/logo';
+import { mockBurndownData, mockMilestones, mockProjects } from '@/lib/data';
 
-const userAvatar = PlaceHolderImages.find((img) => img.id === 'user-avatar-1');
-
-function Header() {
-  const { isMobile } = useSidebar();
+function Navbar() {
   return (
-    <header className="flex h-14 items-center justify-between gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
+    <header className="fixed top-0 left-0 right-0 z-50 flex h-16 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-sm md:px-6">
+      <Link href="/" className="flex items-center gap-2">
+        <Logo className="h-8 w-8 text-primary" />
+        <span className="text-lg font-semibold">OWASP Mapper</span>
+      </Link>
+      <nav className="hidden items-center gap-6 md:flex">
+        <Link
+          href="#features"
+          className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+        >
+          Features
+        </Link>
+        <Link
+          href="#pricing"
+          className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+        >
+          Pricing
+        </Link>
+        <Link
+          href="#contact"
+          className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+        >
+          Contact
+        </Link>
+      </nav>
       <div className="flex items-center gap-2">
-        {isMobile && (
-          <SidebarTrigger asChild>
-            <Menu />
-          </SidebarTrigger>
-        )}
-        <h1 className="text-lg font-semibold md:text-2xl">Dashboard</h1>
+        <Button variant="outline">Log In</Button>
+        <Button>Sign Up</Button>
       </div>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <button className="rounded-full border-2 border-transparent transition-colors hover:border-primary focus:border-primary focus:outline-none">
-            <Avatar className="h-9 w-9">
-              {userAvatar && <AvatarImage src={userAvatar.imageUrl} alt="User Avatar" />}
-              <AvatarFallback>
-                <User />
-              </AvatarFallback>
-            </Avatar>
-          </button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuLabel>My Account</DropdownMenuLabel>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem>
-            <Settings className="mr-2 h-4 w-4" />
-            <span>Settings</span>
-          </DropdownMenuItem>
-          <DropdownMenuItem>
-            <User className="mr-2 h-4 w-4" />
-            <span>Profile</span>
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem>
-            <span>Log out</span>
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
     </header>
   );
 }
 
-export default function DashboardPage() {
+export default function LandingPage() {
   return (
-    <SidebarProvider>
-      <div className="relative min-h-screen w-full">
-        <Sidebar>
-          <SidebarHeader>
-            <div className="flex items-center gap-2">
-              <Logo className="h-8 w-8 text-primary" />
-              <span className="text-lg font-semibold">OWASP Mapper</span>
-            </div>
-          </SidebarHeader>
-          <SidebarContent>
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton
-                  isActive
-                  tooltip={{ children: 'Dashboard' }}
-                >
-                  <LayoutDashboard />
-                  <span>Dashboard</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton tooltip={{ children: 'Analytics' }}>
-                  <BarChart3 />
-                  <span>Analytics</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton tooltip={{ children: 'Dependencies' }}>
-                  <Network />
-                  <span>Dependencies</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton tooltip={{ children: 'Alerts' }}>
-                  <Siren />
-                  <span>Alerts</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarContent>
-          <SidebarFooter>
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton tooltip={{ children: 'Settings' }}>
-                  <Settings />
-                  <span>Settings</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarFooter>
-        </Sidebar>
+    <div className="flex min-h-screen w-full flex-col">
+      <Navbar />
+      <main className="flex-1">
+        <section className="flex flex-col items-center justify-center space-y-6 pt-32 pb-16 text-center">
+          <div className="space-y-2">
+            <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
+              Visualize Your OWASP Project Milestones
+            </h1>
+            <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl">
+              Gain clarity and control over your project timelines. Track
+              progress, identify risks, and manage dependencies with our
+              powerful visualization tools.
+            </p>
+          </div>
+          <div className="space-x-4">
+            <Button asChild size="lg">
+              <Link href="/dashboard">
+                Get Started Free <ArrowRight className="ml-2" />
+              </Link>
+            </Button>
+            <Button variant="outline" size="lg">
+              Learn More
+            </Button>
+          </div>
+        </section>
 
-        <SidebarInset>
-          <Header />
-          <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              <Card className="col-span-1 md:col-span-2 xl:col-span-4">
+        <section id="features" className="w-full bg-muted py-12 md:py-24 lg:py-32">
+          <div className="container mx-auto grid max-w-5xl items-center justify-center gap-8 px-4 md:px-6">
+            <div className="space-y-4 text-center">
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
+                Powerful Features for Project Success
+              </h2>
+              <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl/relaxed">
+                From Gantt charts to AI-powered analysis, we provide the tools you need to keep your projects on track.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+               <Card className="col-span-1 lg:col-span-2">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Network /> Milestone Timelines
+                    <LayoutDashboard /> Milestone Timelines
                   </CardTitle>
                   <CardDescription>
                     Interactive Gantt chart showing milestone timelines across all
@@ -176,76 +115,69 @@ export default function DashboardPage() {
                   />
                 </CardContent>
               </Card>
-
-              <Card className="col-span-1 md:col-span-1 xl:col-span-2">
+              <Card>
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
+                   <CardTitle className="flex items-center gap-2">
                     <BarChart3 /> Burndown Chart
                   </CardTitle>
                   <CardDescription>
-                    Tracking completion velocity for Project Firefly.
+                    Track progress and predict completion dates with velocity tracking.
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <BurndownChart data={mockBurndownData} />
                 </CardContent>
               </Card>
-
-              <Card className="col-span-1 md:col-span-1 xl:col-span-2">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Siren /> Risk Alerts
-                  </CardTitle>
-                  <CardDescription>
-                    Real-time alerts for at-risk milestones.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <RiskAlerts
-                    milestones={mockMilestones}
-                    projects={mockProjects}
-                  />
-                </CardContent>
-              </Card>
-
-              <Card className="col-span-1 md:col-span-2 xl:col-span-4">
+              <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <BrainCircuit /> Critical Path AI Analysis
                   </CardTitle>
                   <CardDescription>
-                    AI-powered action items for tasks on the critical path that
-                    need immediate attention.
+                    Let our AI identify critical tasks that need your immediate attention.
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <CriticalPathAnalysis />
                 </CardContent>
               </Card>
-
-              <Card className="col-span-1 md:col-span-2 xl:col-span-4">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Network /> Dependency Impact
-                  </CardTitle>
-                  <CardDescription>
-                    Visualization of how delays in one milestone ripple across
-                    dependent projects.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <DependencyImpact
-                    milestones={mockMilestones}
-                    dependencies={mockDependencies}
-                    projects={mockProjects}
-                    startMilestoneId="m2"
-                  />
-                </CardContent>
-              </Card>
             </div>
-          </main>
-        </SidebarInset>
-      </div>
-    </SidebarProvider>
+          </div>
+        </section>
+
+        <section className="w-full py-12 md:py-24 lg:py-32">
+          <div className="container mx-auto grid items-center justify-center gap-4 px-4 text-center md:px-6">
+            <div className="space-y-3">
+              <h2 className="text-3xl font-bold tracking-tighter md:text-4xl/tight">
+                Ready to Take Control of Your Projects?
+              </h2>
+              <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed">
+                Sign up today and start visualizing your path to success. No credit card required.
+              </p>
+            </div>
+            <div className="mx-auto w-full max-w-sm space-y-2">
+                <Button asChild size="lg" className="w-full">
+                  <Link href="/dashboard">
+                    Sign Up for Free
+                  </Link>
+                </Button>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer className="flex w-full shrink-0 flex-col items-center justify-between gap-2 border-t px-4 py-6 sm:flex-row md:px-6">
+        <p className="text-xs text-muted-foreground">
+          &copy; {new Date().getFullYear()} OWASP Milestone Mapper. All rights reserved.
+        </p>
+        <nav className="flex gap-4 sm:ml-auto sm:gap-6">
+          <Link href="#" className="text-xs hover:underline underline-offset-4">
+            Terms of Service
+          </Link>
+          <Link href="#" className="text-xs hover:underline underline-offset-4">
+            Privacy
+          </Link>
+        </nav>
+      </footer>
+    </div>
   );
 }
