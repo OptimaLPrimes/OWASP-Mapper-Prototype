@@ -28,26 +28,33 @@ function Navbar() {
         <Logo className="h-8 w-8 text-primary" />
         <span className="text-lg font-semibold">OWASP Mapper</span>
       </Link>
-      <nav className="hidden items-center gap-6 md:flex">
+      <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
+        <Link
+          href="/"
+          className="text-muted-foreground transition-colors hover:text-foreground"
+        >
+          Home
+        </Link>
         <Link
           href="/gantt"
-          className="text-sm font-medium text-foreground transition-colors hover:text-foreground"
+          className="text-foreground transition-colors hover:text-foreground"
         >
           Gantt
         </Link>
         <Link
           href="/burndown"
-          className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+          className="text-muted-foreground transition-colors hover:text-foreground"
         >
           Burndown
         </Link>
         <Link
           href="/analysis"
-          className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+          className="text-muted-foreground transition-colors hover:text-foreground"
         >
           Analysis
         </Link>
       </nav>
+      <div className="w-[170px]"></div> {/* Spacer for centering */}
     </header>
   );
 }
