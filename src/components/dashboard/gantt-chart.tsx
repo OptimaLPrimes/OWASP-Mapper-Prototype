@@ -29,11 +29,13 @@ interface GanttChartProps {
 
 export default function GanttChart({ milestones, projects }: GanttChartProps) {
   const chartStartDate = React.useMemo(() => {
+    if (milestones.length === 0) return startOfMonth(new Date());
     const allStartDates = milestones.map((m) => parseISO(m.startDate));
     return startOfMonth(new Date(Math.min(...allStartDates.map(d => d.getTime()))));
   }, [milestones]);
 
   const chartEndDate = React.useMemo(() => {
+    if (milestones.length === 0) return endOfMonth(addMonths(new Date(), 1));
     const allEndDates = milestones.map((m) => parseISO(m.endDate));
     return endOfMonth(addMonths(new Date(Math.max(...allEndDates.map(d => d.getTime()))), 1));
   }, [milestones]);
@@ -108,6 +110,7 @@ export default function GanttChart({ milestones, projects }: GanttChartProps) {
 
               const left = (startOffset / totalDays) * 100;
               const width = (duration / totalDays) * 100;
+              const project = projectsById.get(milestone.projectId);
 
               return (
                 <div key={milestone.id} className="relative h-12">
@@ -129,7 +132,16 @@ export default function GanttChart({ milestones, projects }: GanttChartProps) {
                       </div>
                     </TooltipTrigger>
                     <TooltipContent>
-                      <p className="font-semibold">{milestone.name}</p>
+                        <div className="flex items-center gap-2">
+                            {project && (
+                                <Avatar className="h-5 w-5">
+                                    <AvatarImage src={project.avatarUrl} alt={project.name} data-ai-hint={project.avatarHint}/>
+                                    <AvatarFallback>{project.name.charAt(0)}</AvatarFallback>
+                                </Avatar>
+                            )}
+                            <p className="font-semibold">{project?.name}</p>
+                        </div>
+                      <p className="font-semibold text-lg">{milestone.name}</p>
                       <p className="text-muted-foreground">
                         {format(startDate, 'MMM d')} - {format(endDate, 'MMM d, yyyy')}
                       </p>
