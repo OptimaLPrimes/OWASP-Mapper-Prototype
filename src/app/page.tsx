@@ -6,6 +6,11 @@ import {
   CheckCircle2,
   FileText,
   ShieldCheck,
+  GitMerge,
+  AlertTriangle,
+  LineChart,
+  Users,
+  Target,
 } from 'lucide-react';
 
 import Link from 'next/link';
@@ -82,11 +87,21 @@ export default function LandingPage() {
               </div>
             </div>
             <div className="relative flex h-[400px] items-center justify-center">
+              {/* Central decorative element */}
+              <div className="absolute h-64 w-64 rounded-full bg-primary/10 blur-3xl"></div>
+              <div className="absolute h-48 w-48 rounded-full border-2 border-dashed border-primary/20 animate-spin-slow"></div>
+
+              {/* Existing and new icons with adjusted positions and animations */}
               <FloatingIcon icon={BarChart3} className="top-0 left-10 animate-[bounce_3s_ease-in-out_infinite]" />
               <FloatingIcon icon={CalendarCheck} className="bottom-10 right-0 animate-[bounce_3.5s_ease-in-out_infinite]" />
-              <FloatingIcon icon={ShieldCheck} className="top-1/4 -right-8 animate-[bounce_4s_ease-in-out_infinite]" />
-              <FloatingIcon icon={FileText} className="bottom-1/3 -left-12 animate-[bounce_3.2s_ease-in-out_infinite]" />
-               <FloatingIcon icon={CheckCircle2} className="-top-8 right-1/3 animate-[bounce_3.8s_ease-in-out_infinite]" />
+              <FloatingIcon icon={ShieldCheck} className="top-1/4 -right-4 animate-[bounce_4s_ease-in-out_infinite]" />
+              <FloatingIcon icon={FileText} className="bottom-1/3 -left-8 animate-[bounce_3.2s_ease-in-out_infinite]" />
+              <FloatingIcon icon={CheckCircle2} className="-top-8 right-1/3 animate-[bounce_3.8s_ease-in-out_infinite]" />
+              <FloatingIcon icon={GitMerge} className="top-1/2 -left-16 animate-[bounce_4.2s_ease-in-out_infinite]" />
+              <FloatingIcon icon={AlertTriangle} className="bottom-0 left-1/4 animate-[bounce_3.6s_ease-in-out_infinite]" />
+              <FloatingIcon icon={LineChart} className="-top-4 left-1/3 animate-[bounce_4.5s_ease-in-out_infinite]" />
+              <FloatingIcon icon={Users} className="bottom-1/4 -right-10 animate-[bounce_3.3s_ease-in-out_infinite]" />
+              <FloatingIcon icon={Target} className="top-1/3 right-1/4 animate-[bounce_3.1s_ease-in-out_infinite_0.5s]" />
             </div>
           </div>
         </section>
