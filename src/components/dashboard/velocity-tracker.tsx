@@ -36,69 +36,59 @@ function calculateMetrics(data: BurndownDataPoint[]) {
   return { velocity, tasksRemaining, projection, trend };
 }
 
+function MetricCard({ title, value, description, icon: Icon, trendIcon: TrendIcon }: { title: string, value: React.ReactNode, description: string, icon: React.ElementType, trendIcon?: React.ElementType }) {
+    return (
+        <Card className="transition-transform duration-300 ease-out hover:scale-105 hover:shadow-primary/20 hover:shadow-lg">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">{title}</CardTitle>
+              {TrendIcon ? <TrendIcon /> : <Icon className="h-4 w-4 text-muted-foreground" />}
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">{value}</div>
+              <p className="text-xs text-muted-foreground">
+                {description}
+              </p>
+            </CardContent>
+        </Card>
+    )
+}
+
 export default function VelocityTracker({ data }: VelocityTrackerProps) {
   const { velocity, tasksRemaining, projection, trend } = calculateMetrics(data);
 
   return (
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-      <Card>
-        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium">Avg. Velocity</CardTitle>
-          <Rocket className="h-4 w-4 text-muted-foreground" />
-        </CardHeader>
-        <CardContent>
-          <div className="text-2xl font-bold">{velocity} tasks/day</div>
-          <p className="text-xs text-muted-foreground">
-            Average tasks completed per day
-          </p>
-        </CardContent>
-      </Card>
-      <Card>
-        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium">Tasks Remaining</CardTitle>
-          <Target className="h-4 w-4 text-muted-foreground" />
-        </CardHeader>
-        <CardContent>
-          <div className="text-2xl font-bold">{tasksRemaining}</div>
-          <p className="text-xs text-muted-foreground">
-            Work left to reach the goal
-          </p>
-        </CardContent>
-      </Card>
-      <Card>
-        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium">Schedule Trend</CardTitle>
-          {trend === 'ahead' ? (
-            <ArrowDown className="h-4 w-4 text-green-500" />
-          ) : (
-            <ArrowUp className="h-4 w-4 text-red-500" />
-          )}
-        </CardHeader>
-        <CardContent>
-          <div className="text-2xl font-bold capitalize">
-            {trend === 'ahead' ? (
-              <Badge variant="outline" className="text-green-500 border-green-500/50">Ahead of Plan</Badge>
-            ) : (
-              <Badge variant="destructive">Behind Plan</Badge>
-            )}
-          </div>
-          <p className="text-xs text-muted-foreground">
-            Compared to the planned timeline
-          </p>
-        </CardContent>
-      </Card>
-      <Card>
-        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium">Projected Finish</CardTitle>
-          <div className="h-4 w-4 text-muted-foreground" />
-        </CardHeader>
-        <CardContent>
-          <div className="text-2xl font-bold">{projection}</div>
-          <p className="text-xs text-muted-foreground">
-            Based on current average velocity
-          </p>
-        </CardContent>
-      </Card>
+        <MetricCard 
+            title="Avg. Velocity"
+            value={`${velocity} tasks/day`}
+            description="Average tasks completed per day"
+            icon={Rocket}
+        />
+        <MetricCard 
+            title="Tasks Remaining"
+            value={tasksRemaining}
+            description="Work left to reach the goal"
+            icon={Target}
+        />
+        <MetricCard 
+            title="Schedule Trend"
+            value={
+                trend === 'ahead' ? (
+                  <Badge variant="outline" className="text-green-500 border-green-500/50">Ahead of Plan</Badge>
+                ) : (
+                  <Badge variant="destructive">Behind Plan</Badge>
+                )
+            }
+            description="Compared to the planned timeline"
+            icon={trend === 'ahead' ? ArrowDown : ArrowUp}
+            trendIcon={() => trend === 'ahead' ? <ArrowDown className="h-4 w-4 text-green-500" /> : <ArrowUp className="h-4 w-4 text-red-500" />}
+        />
+        <MetricCard 
+            title="Projected Finish"
+            value={projection}
+            description="Based on current average velocity"
+            icon={() => <div className="h-4 w-4" />}
+        />
     </div>
   );
 }

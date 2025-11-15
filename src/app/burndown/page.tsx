@@ -54,7 +54,7 @@ export default function BurndownPage() {
       <Navbar />
       <main className="flex-1 p-4 md:p-6 lg:p-8">
         <div className="container mx-auto grid gap-8">
-          <div>
+          <div className="animate-fade-in-up">
             <h1 className="text-3xl font-bold tracking-tight">
               Project Burndown
             </h1>
@@ -63,19 +63,23 @@ export default function BurndownPage() {
             </p>
           </div>
 
-          <VelocityTracker data={mockBurndownData} />
-
-          <Card>
-            <CardHeader>
-              <CardTitle>Progress Over Time</CardTitle>
-              <CardDescription>
-                Comparison of planned work versus actual completion.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <BurndownChart data={mockBurndownData} />
-            </CardContent>
-          </Card>
+          <div className="animate-fade-in-up" style={{ animationDelay: '150ms' }}>
+            <VelocityTracker data={mockBurndownData} />
+          </div>
+          
+          <div className="animate-fade-in-up" style={{ animationDelay: '300ms' }}>
+            <Card>
+              <CardHeader>
+                <CardTitle>Progress Over Time</CardTitle>
+                <CardDescription>
+                  Comparison of planned work versus actual completion.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <BurndownChart data={mockBurndownData} />
+              </CardContent>
+            </Card>
+          </div>
         </div>
       </main>
     </div>

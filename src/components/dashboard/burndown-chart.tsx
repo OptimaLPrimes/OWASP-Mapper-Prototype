@@ -87,6 +87,7 @@ export default function BurndownChart({ data }: BurndownChartProps) {
               name="Planned"
               dot={false}
               strokeDasharray="5 5"
+              animationDuration={1500}
             />
             <Area
               type="monotone"
@@ -97,6 +98,8 @@ export default function BurndownChart({ data }: BurndownChartProps) {
               name="Actual"
               dot={{ r: 4, fill: 'hsl(var(--primary))' }}
               activeDot={{ r: 6, fill: 'hsl(var(--primary))', stroke: 'hsl(var(--background))' }}
+              animationDuration={1500}
+              animationDelay={500}
             />
           </AreaChart>
         </ResponsiveContainer>
