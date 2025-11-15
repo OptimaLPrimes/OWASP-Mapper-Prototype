@@ -140,31 +140,59 @@ export default function LandingPage() {
                 Ready to Take Control of Your Projects?
               </h2>
               <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed">
-                Sign up today and start visualizing your path to success. No credit card required.
+                Start visualizing your path to success. Our tools are free and open-source.
               </p>
             </div>
             <div className="mx-auto w-full max-w-sm space-y-2">
                 <Button asChild size="lg" className="w-full">
                   <Link href="/gantt">
-                    Get Started
+                    Explore Dashboard
                   </Link>
                 </Button>
             </div>
           </div>
         </section>
       </main>
-      <footer className="flex w-full shrink-0 flex-col items-center justify-between gap-2 border-t border-primary/10 px-4 py-6 sm:flex-row md:px-6">
-        <p className="text-xs text-muted-foreground">
-          &copy; {new Date().getFullYear()} OWASP Milestone Mapper. All rights reserved.
-        </p>
-        <nav className="flex gap-4 sm:ml-auto sm:gap-6">
-          <Link href="#" className="text-xs hover:underline underline-offset-4">
-            Terms of Service
-          </Link>
-          <Link href="#" className="text-xs hover:underline underline-offset-4">
-            Privacy
-          </Link>
-        </nav>
+       <footer className="border-t border-primary/10 bg-background">
+        <div className="container mx-auto px-4 py-8 md:px-6">
+          <div className="grid gap-8 md:grid-cols-12">
+            <div className="md:col-span-4">
+              <Link href="/" className="mb-4 flex items-center gap-2">
+                <Logo className="h-8 w-8 text-primary" />
+                <span className="text-lg font-semibold">OWASP Mapper</span>
+              </Link>
+              <p className="text-sm text-muted-foreground">
+                Visualizing progress for a more secure open web. An intuitive tool for tracking OWASP project milestones.
+              </p>
+            </div>
+            <div className="md:col-span-2">
+              <h4 className="mb-4 font-semibold text-foreground">Product</h4>
+              <nav className="flex flex-col space-y-2">
+                <Link href="/gantt" className="text-sm text-muted-foreground hover:text-foreground">Gantt View</Link>
+                <Link href="/burndown" className="text-sm text-muted-foreground hover:text-foreground">Burndown</Link>
+                <Link href="/analysis" className="text-sm text-muted-foreground hover:text-foreground">AI Analysis</Link>
+              </nav>
+            </div>
+            <div className="md:col-span-2">
+              <h4 className="mb-4 font-semibold text-foreground">Resources</h4>
+              <nav className="flex flex-col space-y-2">
+                <Link href="https://owasp.org/" target="_blank" className="text-sm text-muted-foreground hover:text-foreground">OWASP Foundation</Link>
+                <Link href="#" className="text-sm text-muted-foreground hover:text-foreground">Documentation</Link>
+                 <Link href="https://nest.owasp.dev/api/v0/docs" target="_blank" className="text-sm text-muted-foreground hover:text-foreground">API Docs</Link>
+              </nav>
+            </div>
+            <div className="md:col-span-2">
+              <h4 className="mb-4 font-semibold text-foreground">Legal</h4>
+              <nav className="flex flex-col space-y-2">
+                <Link href="#" className="text-sm text-muted-foreground hover:text-foreground">Terms of Service</Link>
+                <Link href="#" className="text-sm text-muted-foreground hover:text-foreground">Privacy Policy</Link>
+              </nav>
+            </div>
+          </div>
+          <div className="mt-8 border-t border-primary/10 pt-6 text-center text-xs text-muted-foreground">
+            &copy; {new Date().getFullYear()} OWASP Milestone Mapper. All rights reserved.
+          </div>
+        </div>
       </footer>
     </div>
   );
