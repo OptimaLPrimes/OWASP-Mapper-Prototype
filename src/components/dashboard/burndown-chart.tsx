@@ -45,20 +45,22 @@ export default function BurndownChart({ data }: BurndownChartProps) {
               bottom: 0,
             }}
           >
-            <CartesianGrid strokeDasharray="3 3" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border) / 0.5)" />
             <XAxis
               dataKey="day"
               tickFormatter={(value) => `Day ${value}`}
               tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }}
               tickLine={{ stroke: 'hsl(var(--muted-foreground))' }}
+              axisLine={{ stroke: 'hsl(var(--border))' }}
             />
             <YAxis
               label={{ value: 'Tasks Remaining', angle: -90, position: 'insideLeft', fill: 'hsl(var(--muted-foreground))', fontSize: 12, dy: 40 }}
               tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }}
               tickLine={{ stroke: 'hsl(var(--muted-foreground))' }}
+              axisLine={{ stroke: 'hsl(var(--border))' }}
             />
             <ChartTooltip
-              cursor={false}
+              cursor={{ stroke: 'hsl(var(--accent))', strokeDasharray: '5 5' }}
               content={
                 <ChartTooltipContent
                   labelFormatter={(label) => `Day ${label}`}
@@ -94,7 +96,7 @@ export default function BurndownChart({ data }: BurndownChartProps) {
               strokeWidth={2}
               name="Actual"
               dot={{ r: 4, fill: 'hsl(var(--primary))' }}
-              activeDot={{ r: 6 }}
+              activeDot={{ r: 6, fill: 'hsl(var(--primary))', stroke: 'hsl(var(--background))' }}
             />
           </AreaChart>
         </ResponsiveContainer>
