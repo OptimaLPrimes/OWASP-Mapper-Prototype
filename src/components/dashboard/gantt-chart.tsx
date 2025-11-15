@@ -125,7 +125,7 @@ export default function GanttChart({ milestones, projects }: GanttChartProps) {
                           className="h-6"
                         />
                         <div className="absolute inset-0 flex items-center justify-center">
-                            <span className="text-xs font-medium text-primary-foreground drop-shadow-sm">
+                            <span className="text-xs font-medium text-white drop-shadow-sm">
                                 {milestone.completedPercentage}%
                             </span>
                         </div>
