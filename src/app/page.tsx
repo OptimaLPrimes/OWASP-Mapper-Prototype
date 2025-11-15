@@ -15,6 +15,8 @@ import {
   GitBranchPlus,
   BrainCircuit,
   TrendingUp,
+  Network,
+  Siren,
 } from 'lucide-react';
 
 import Link from 'next/link';
@@ -156,15 +158,15 @@ export default function LandingPage() {
                 </p>
               </div>
             </div>
-            <div className="mx-auto grid max-w-5xl grid-cols-1 items-start gap-8 pt-12 sm:grid-cols-2 md:grid-cols-3">
+            <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-8 pt-12 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
               <Card className="transform-gpu transition-all duration-300 ease-out hover:scale-105 hover:shadow-primary/20 hover:shadow-xl">
                 <CardHeader className="items-center text-center">
                   <div className="mb-4 rounded-full bg-primary/10 p-4">
                     <GitBranchPlus className="h-8 w-8 text-primary" />
                   </div>
-                  <CardTitle>Interactive Gantt Charts</CardTitle>
+                  <CardTitle>Gantt Charts</CardTitle>
                   <CardDescription>
-                    Visualize project timelines, dependencies, and milestone progress in a clear, interactive format.
+                    Visualize project timelines and milestone progress in a clear, interactive format.
                   </CardDescription>
                 </CardHeader>
               </Card>
@@ -175,7 +177,7 @@ export default function LandingPage() {
                   </div>
                   <CardTitle>Burndown & Velocity</CardTitle>
                   <CardDescription>
-                    Track remaining work against your plan and monitor your team's average velocity to forecast completion dates.
+                    Track remaining work and monitor team velocity to forecast completion dates.
                   </CardDescription>
                 </CardHeader>
               </Card>
@@ -186,7 +188,29 @@ export default function LandingPage() {
                   </div>
                   <CardTitle>AI-Powered Analysis</CardTitle>
                   <CardDescription>
-                    Leverage AI to analyze your project's critical path and automatically identify high-priority action items.
+                    Leverage AI to analyze your project's critical path and identify high-priority action items.
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+               <Card className="transform-gpu transition-all duration-300 ease-out hover:scale-105 hover:shadow-primary/20 hover:shadow-xl">
+                <CardHeader className="items-center text-center">
+                   <div className="mb-4 rounded-full bg-primary/10 p-4">
+                    <Siren className="h-8 w-8 text-primary" />
+                  </div>
+                  <CardTitle>Risk Alerts</CardTitle>
+                  <CardDescription>
+                    Automatically flag high-risk milestones based on progress and potential delays.
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+               <Card className="transform-gpu transition-all duration-300 ease-out hover:scale-105 hover:shadow-primary/20 hover:shadow-xl">
+                <CardHeader className="items-center text-center">
+                   <div className="mb-4 rounded-full bg-primary/10 p-4">
+                    <Network className="h-8 w-8 text-primary" />
+                  </div>
+                  <CardTitle>Dependency Chains</CardTitle>
+                  <CardDescription>
+                    Visualize the impact of delays by tracing dependency chains across projects.
                   </CardDescription>
                 </CardHeader>
               </Card>
