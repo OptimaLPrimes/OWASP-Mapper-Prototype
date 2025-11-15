@@ -117,7 +117,7 @@ export default function GanttChart({ milestones, projects }: GanttChartProps) {
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <div
-                        className="absolute top-1/2 -translate-y-1/2 cursor-pointer rounded-md p-1 transition-all hover:scale-[1.02] hover:shadow-lg"
+                        className="absolute top-1/2 -translate-y-1/2 cursor-pointer rounded-md p-1 transition-all hover:scale-[1.02] hover:shadow-lg border border-dotted border-white/30"
                         style={{ left: `${left}%`, width: `${width}%` }}
                       >
                         <Progress
