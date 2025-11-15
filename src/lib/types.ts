@@ -1,3 +1,13 @@
+// Represents a Project from the OWASP Nest API
+export interface Project {
+  id: string;
+  name: string;
+  owner: string;
+  avatarUrl: string;
+  avatarHint: string;
+}
+
+// Represents an Event (as a Milestone) from the OWASP Nest API
 export interface Milestone {
   id: string;
   name: string;
@@ -6,14 +16,6 @@ export interface Milestone {
   endDate: string; // ISO 8601 format
   completedPercentage: number;
   riskScore: number; // 1-10
-}
-
-export interface Project {
-  id: string;
-  name: string;
-  owner: string;
-  avatarUrl: string;
-  avatarHint: string;
 }
 
 export interface Dependency {

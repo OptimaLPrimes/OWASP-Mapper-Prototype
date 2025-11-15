@@ -9,12 +9,18 @@ import {
 } from '@/components/ui/card';
 import GanttChart from '@/components/dashboard/gantt-chart';
 import { Logo } from '@/components/logo';
-import { mockDependencies, mockMilestones, mockProjects } from '@/lib/data';
+import { mockDependencies, mockProjects, mockMilestones } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import RiskAlerts from '@/components/dashboard/risk-alerts';
 import DependencyImpact from '@/components/dashboard/dependency-impact';
-import { Bell, Network } from 'lucide-react';
+import { Bell, Network, ServerCrash } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { getMilestones, getProjects } from '@/lib/owasp-api';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Skeleton } from '@/components/ui/skeleton';
+import type { Milestone, Project } from '@/lib/types';
+
 
 function Navbar() {
   return (
@@ -51,13 +57,10 @@ function Navbar() {
   );
 }
 
-export default function GanttPage() {
-  const highRiskMilestone = mockMilestones.find(m => m.riskScore >= 7);
+function GanttPageContent({ projects, milestones }: { projects: Project[], milestones: Milestone[] }) {
+    const highRiskMilestone = milestones.find(m => m.riskScore >= 7);
 
-  return (
-    <div className="flex min-h-screen w-full flex-col">
-      <Navbar />
-      <main className="flex-1 p-4 md:p-6 lg:p-8">
+    return (
         <div className="container mx-auto grid gap-8">
           <div>
             <h1 className="text-3xl font-bold tracking-tight">
@@ -78,8 +81,8 @@ export default function GanttPage() {
             </CardHeader>
             <CardContent>
               <GanttChart
-                milestones={mockMilestones}
-                projects={mockProjects}
+                milestones={milestones}
+                projects={projects}
               />
             </CardContent>
           </Card>
@@ -105,15 +108,15 @@ export default function GanttPage() {
                 </TabsList>
                 <TabsContent value="risks" className="pt-4">
                   <RiskAlerts
-                    milestones={mockMilestones}
-                    projects={mockProjects}
+                    milestones={milestones}
+                    projects={projects}
                   />
                 </TabsContent>
                 <TabsContent value="dependencies" className="pt-4">
                    <DependencyImpact
-                    milestones={mockMilestones}
+                    milestones={milestones}
                     dependencies={mockDependencies}
-                    projects={mockProjects}
+                    projects={projects}
                     startMilestoneId={highRiskMilestone ? highRiskMilestone.id : 'm2'}
                   />
                 </TabsContent>
@@ -121,9 +124,97 @@ export default function GanttPage() {
             </CardContent>
           </Card>
         </div>
+    )
+}
+
+function LoadingState() {
+    return (
+        <div className="container mx-auto grid gap-8">
+            <div>
+                <Skeleton className="h-10 w-1/2" />
+                <Skeleton className="mt-2 h-5 w-3/4" />
+            </div>
+            <Card>
+                <CardHeader>
+                    <Skeleton className="h-8 w-1/3" />
+                    <Skeleton className="mt-2 h-4 w-1/2" />
+                </CardHeader>
+                <CardContent>
+                    <Skeleton className="h-64 w-full" />
+                </CardContent>
+            </Card>
+            <Card>
+                <CardHeader>
+                    <Skeleton className="h-8 w-1/3" />
+                    <Skeleton className="mt-2 h-4 w-1/2" />
+                </CardHeader>
+                <CardContent>
+                    <Skeleton className="h-40 w-full" />
+                </CardContent>
+            </Card>
+        </div>
+    )
+}
+
+
+export default function GanttPage() {
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [milestones, setMilestones] = useState<Milestone[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [isUsingMockData, setIsUsingMockData] = useState(false);
+
+  useEffect(() => {
+    async function fetchData() {
+      try {
+        setIsLoading(true);
+        setError(null);
+        setIsUsingMockData(false);
+        const [apiProjects, apiMilestones] = await Promise.all([
+            getProjects(),
+            getMilestones()
+        ]);
+        
+        // Filter milestones to only include those that belong to a fetched project
+        const projectIds = new Set(apiProjects.map(p => p.id));
+        const filteredMilestones = apiMilestones.filter(m => projectIds.has(m.projectId));
+
+        setProjects(apiProjects);
+        setMilestones(filteredMilestones);
+
+      } catch (e) {
+        setError('Failed to fetch live data from the OWASP Nest API.');
+        setProjects(mockProjects);
+        setMilestones(mockMilestones);
+        setIsUsingMockData(true);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    fetchData();
+  }, []);
+
+  return (
+    <div className="flex min-h-screen w-full flex-col">
+      <Navbar />
+      <main className="flex-1 p-4 md:p-6 lg:p-8">
+        {isUsingMockData && (
+          <div className="container mx-auto mb-4">
+            <Alert variant="destructive">
+                <ServerCrash className="h-4 w-4" />
+                <AlertTitle>Now Showing Demo Data</AlertTitle>
+                <AlertDescription>
+                    {error} Falling back to mock data.
+                </AlertDescription>
+            </Alert>
+          </div>
+        )}
+        {isLoading ? (
+          <LoadingState />
+        ) : (
+          <GanttPageContent projects={projects} milestones={milestones} />
+        )}
       </main>
     </div>
   );
 }
-
-    

@@ -3,7 +3,6 @@ import type {
   Project,
   Milestone,
   Dependency,
-  Issue,
   BurndownDataPoint,
 } from './types';
 
@@ -108,21 +107,6 @@ export const mockDependencies: Dependency[] = [
   { source: 'm2', target: 'm5' }, // Cross-project dependency
   { source: 'm5', target: 'm6' }, // Cross-project dependency
   { source: 'm6', target: 'm7' },
-];
-
-export const mockIssues: Issue[] = [
-  {
-    id: 'i1',
-    title: 'Authentication service outage',
-    milestoneId: 'm2',
-    status: 'delayed',
-  },
-  {
-    id: 'i2',
-    title: 'Design library not compatible',
-    milestoneId: 'm3',
-    status: 'open',
-  },
 ];
 
 export const mockBurndownData: BurndownDataPoint[] = [
